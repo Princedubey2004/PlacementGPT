@@ -1,10 +1,13 @@
-export default function CompanyPage() {
+import { CompanyPrepClient } from "./CompanyPrepClient";
+
+export default function CompanyPrepPage() {
   return (
-    <div className="flex items-center justify-center h-full">
-      <div className="text-center">
-        <h1 className="text-2xl font-bold mb-2">Coming Soon</h1>
-        <p className="text-neutral-400">This feature is currently under development.</p>
+    <div className="max-w-6xl mx-auto space-y-8 pb-12">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight mb-2">Company Prep</h1>
+        <p className="text-neutral-400">Search for specific companies to get tailored interview structures and focus areas.</p>
       </div>
+      <CompanyPrepClient />
     </div>
   );
 }

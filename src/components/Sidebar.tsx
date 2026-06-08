@@ -18,10 +18,10 @@ import { cn } from "@/lib/utils";
 const sidebarItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Resume Analyzer", href: "/dashboard/resume", icon: FileText },
-  { name: "Job Matcher", href: "/dashboard/jobs", icon: Briefcase },
+  { name: "Job Matcher", href: "/dashboard/job-matcher", icon: Briefcase },
   { name: "Mock Interview", href: "/dashboard/interview", icon: Video },
   { name: "Company Prep", href: "/dashboard/company", icon: Building2 },
-  { name: "Skill Gap Analysis", href: "/dashboard/skills", icon: LineChart },
+  { name: "Skill Gap Analysis", href: "/dashboard/skill-gap", icon: LineChart },
   { name: "Analytics", href: "/dashboard/analytics", icon: PieChart },
   { name: "Settings", href: "/dashboard/settings", icon: Settings },
 ];

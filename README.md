@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
+  <h1>🚀 PlacementGPT</h1>
+  <p><strong>An AI-powered career accelerator to help students crack their dream tech jobs.</strong></p>
+</div>
 
-## Getting Started
+PlacementGPT is an intelligent platform built with Next.js that leverages AI to parse resumes, match candidates with job descriptions, generate personalized learning roadmaps, and conduct automated mock interviews.
 
-First, run the development server:
+## ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+*   **📄 AI Resume Parsing:** Instantly extracts and evaluates skills, experience, and education from PDF/DOCX resumes against ATS (Applicant Tracking System) standards.
+*   **🎯 Semantic Job Matcher:** Deep semantic analysis comparing your resume against any job description to generate an overall match score and pinpoint missing keywords.
+*   **🗺️ Skill Gap Roadmaps:** Automatically generates customized, step-by-step learning roadmaps to help you acquire the missing skills for your target role.
+*   **🎤 Mock Interviews:** Conducts interactive mock interviews with dynamically generated questions tailored to your target role and difficulty level, providing instant scoring and feedback.
+*   **📊 Analytics Dashboard:** Tracks your job readiness score over time, giving you visual insights into your improvement.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+*   **Framework:** [Next.js 15 (App Router)](https://nextjs.org/)
+*   **Authentication:** [Clerk](https://clerk.com/)
+*   **Database:** [PostgreSQL](https://www.postgresql.org/) (Hosted on [Neon](https://neon.tech/))
+*   **ORM:** [Prisma](https://www.prisma.io/)
+*   **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+*   **Icons:** [Lucide React](https://lucide.dev/)
+*   **File Parsing:** `pdf-parse` & `mammoth`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Getting Started
 
-## Learn More
+### Prerequisites
 
-To learn more about Next.js, take a look at the following resources:
+*   Node.js 18.x or later
+*   A Clerk account for authentication
+*   A Neon PostgreSQL database (or any PostgreSQL instance)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Installation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/Princedubey2004/PlacementGPT.git
+    cd PlacementGPT
+    ```
 
-## Deploy on Vercel
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3.  **Set up environment variables:**
+    Create a `.env` file in the root directory for your database URL:
+    ```env
+    DATABASE_URL="postgresql://user:password@host/database"
+    ```
+    Create a `.env.local` file for your Clerk API keys:
+    ```env
+    NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY="your_clerk_publishable_key"
+    CLERK_SECRET_KEY="your_clerk_secret_key"
+    ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4.  **Run database migrations:**
+    ```bash
+    npx prisma generate
+    npx prisma db push
+    ```
+
+5.  **Start the development server:**
+    ```bash
+    npm run dev
+    ```
+    Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
+
+## 📦 Deployment (Vercel)
+
+This project is optimized for deployment on Vercel.
+
+1.  Push your code to GitHub.
+2.  Import the project into Vercel.
+3.  Add the `DATABASE_URL`, `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, and `CLERK_SECRET_KEY` environment variables in the Vercel dashboard.
+4.  The `postinstall: "prisma generate"` script in `package.json` will ensure Prisma Client is built correctly.
+5.  Click Deploy!
+
+## 📄 License
+
+This project is open-source and available under the [MIT License](LICENSE).

@@ -76,6 +76,7 @@ This project is optimized for deployment on Vercel.
 3.  Add the `DATABASE_URL`, `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, and `CLERK_SECRET_KEY` environment variables in the Vercel dashboard.
 4.  The `postinstall: "prisma generate"` script in `package.json` will ensure Prisma Client is built correctly.
 5.  Click Deploy!
+vercel deploy url: https://placement-gpt-6ng5-6re1ayn5j-prince-dubeys-projects-0198580f.vercel.app
 
 ## 📄 License
 

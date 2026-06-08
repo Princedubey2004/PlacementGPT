@@ -8,6 +8,10 @@ export class UserService {
     }
     return user;
   }
+
+  async updateProfile(clerkId: string, data: { college?: string | null; branch?: string | null; cgpa?: number | null; targetRole?: string | null; name?: string | null }) {
+    return userRepository.updateUser(clerkId, data);
+  }
 }
 
 export const userService = new UserService();

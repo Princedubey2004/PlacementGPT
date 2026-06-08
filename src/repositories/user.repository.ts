@@ -18,6 +18,13 @@ export class UserRepository {
       data,
     });
   }
+
+  async updateUser(clerkId: string, data: { college?: string | null; branch?: string | null; cgpa?: number | null; targetRole?: string | null; name?: string | null }) {
+    return prisma.user.update({
+      where: { clerkId },
+      data,
+    });
+  }
 }
 
 export const userRepository = new UserRepository();

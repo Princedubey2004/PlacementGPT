@@ -1,5 +1,6 @@
 import { interviewRepository } from "../repositories/interview.repository";
 import { generateQuestions, scoreAnswers, AnswerSubmission, MockQuestion } from "../lib/interview-engine";
+import { generateQuestionsWithGemini } from "../lib/gemini";
 import { toJsonValue } from "../lib/json-serializer";
 import { z } from "zod";
 
@@ -29,7 +30,10 @@ export class InterviewService {
   }
 
   async startInterview(userId: string, role: string, company: string, difficulty: string) {
-    const questions = generateQuestions(role, difficulty);
+    // Gemini writes role- and company-specific questions when a key is configured.
+    // Scoring stays deterministic, and any failure falls back to the static bank.
+    const aiQuestions = await generateQuestionsWithGemini(role, company, difficulty);
+    const questions = aiQuestions ?? generateQuestions(role, difficulty);
     
     // Save to DB
     const session = await interviewRepository.createSession(
